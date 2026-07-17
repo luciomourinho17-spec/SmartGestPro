@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6C3EFF;
+  --color-primary-dark: #5428d9;
+  --color-primary-light: #efe9ff;
+  --color-lime: #A5FF00;
+  --color-neon: #00D9FF;
+  --color-success: #00C853;
+  --color-danger: #FF1744;
+  --color-bg: #F8FAFC;
+  --color-ink: #1E293B;
+  --color-sub: #64748B;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+}
+
+html, body { background: #0b0620; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.dark-app { --app-bg: #0f0a24; --card-bg: rgba(255,255,255,0.06); --ink: #f1f5f9; --sub: #94a3b8; --border-c: rgba(255,255,255,0.09); --input-bg: rgba(255,255,255,0.07); }
+.light-app { --app-bg: #F8FAFC; --card-bg: #ffffff; --ink: #1E293B; --sub: #64748B; --border-c: #eef0f5; --input-bg: #f2f4f9; }
+
+.app-bg { background: var(--app-bg); color: var(--ink); }
+.t-ink { color: var(--ink); }
+.t-sub { color: var(--sub); }
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-c);
+  border-radius: 1.35rem;
+  box-shadow: 0 4px 24px -8px rgba(30, 20, 80, 0.08);
+}
+.dark-app .card { box-shadow: 0 4px 24px -8px rgba(0,0,0,0.4); backdrop-filter: blur(12px); }
+
+.glass {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+.dark-app .glass { background: rgba(20,14,45,0.75); border-color: rgba(255,255,255,0.08); }
+
+.inp {
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 1.5px solid transparent;
+  border-radius: 0.9rem;
+  padding: 0.72rem 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+  transition: all .2s;
+}
+.inp:focus { border-color: #6C3EFF; background: var(--card-bg); box-shadow: 0 0 0 4px rgba(108,62,255,0.12); }
+.inp::placeholder { color: var(--sub); opacity: .7; }
+select.inp { appearance: none; }
+
+.btn-press { transition: transform .12s ease, box-shadow .2s, opacity .2s; }
+.btn-press:active { transform: scale(0.96); }
+
+/* Animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(108,62,255,.45); } 50% { box-shadow: 0 0 0 18px rgba(108,62,255,0); } }
+@keyframes spinner { to { transform: rotate(360deg); } }
+@keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes drawLine { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+.a-fadeUp { animation: fadeUp .45s cubic-bezier(.2,.8,.2,1) both; }
+.a-fadeIn { animation: fadeIn .35s ease both; }
+.a-scaleIn { animation: scaleIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.a-slideUp { animation: slideUp .38s cubic-bezier(.2,.9,.25,1) both; }
+.a-pulse { animation: pulseGlow 2s infinite; }
+.a-float { animation: floaty 3s ease-in-out infinite; }
+.a-bar { transform-origin: bottom; animation: barGrow .7s cubic-bezier(.2,.8,.2,1) both; }
+.a-line { stroke-dasharray: 600; animation: drawLine 1.4s ease both; }
+.stagger > * { animation: fadeUp .5s cubic-bezier(.2,.8,.2,1) both; }
+.stagger > *:nth-child(1){animation-delay:.03s} .stagger > *:nth-child(2){animation-delay:.08s}
+.stagger > *:nth-child(3){animation-delay:.13s} .stagger > *:nth-child(4){animation-delay:.18s}
+.stagger > *:nth-child(5){animation-delay:.23s} .stagger > *:nth-child(6){animation-delay:.28s}
+.stagger > *:nth-child(7){animation-delay:.33s} .stagger > *:nth-child(8){animation-delay:.38s}
+.stagger > *:nth-child(9){animation-delay:.43s} .stagger > *:nth-child(10){animation-delay:.48s}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ===== Layout safety: garante que todas as áreas roláveis funcionem e nada fique cortado ===== */
+.flex-1 { min-height: 0; min-width: 0; }
+/* Espaço extra no fim de todas as listas/telas para nada ficar escondido atrás da navegação ou do botão central */
+.flex-1.overflow-y-auto:not(.shell-scroll) { padding-bottom: 5.5rem !important; }
+
+.grad-primary { background: linear-gradient(135deg, #6C3EFF 0%, #8b5cf6 55%, #00D9FF 130%); }
+.grad-lime { background: linear-gradient(135deg, #A5FF00, #00C853); }
+.grad-text { background: linear-gradient(90deg, #6C3EFF, #00D9FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.ripple { position: relative; overflow: hidden; }
+.ripple::after {
+  content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,255,255,.35) 12%, transparent 13%);
+  background-position: center; background-repeat: no-repeat; transform: scale(8); opacity: 0; transition: transform .5s, opacity .8s;
+}
+.ripple:active::after { transform: scale(0); opacity: .5; transition: 0s; }
+
+/* ===== Cards futuristas do PDV (venda rápida) ===== */
+.pos-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-c);
+  border-radius: 1.4rem;
+  box-shadow: 0 6px 20px -10px rgba(30, 20, 80, 0.16);
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s;
+  min-height: 172px;
+}
+.pos-card:active { transform: scale(.96); }
+.pos-card-active {
+  border-color: #6C3EFF;
+  box-shadow: 0 10px 28px -10px rgba(108,62,255,.45), 0 0 0 3px rgba(108,62,255,.14);
+}
+.dark-app .pos-card { box-shadow: 0 6px 22px -10px rgba(0,0,0,.5); }
+.dark-app .pos-card-active { box-shadow: 0 10px 30px -8px rgba(108,62,255,.55), 0 0 0 3px rgba(108,62,255,.22); }
+.pos-glow {
+  position: absolute; top: -22px; right: -22px; width: 76px; height: 76px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,217,255,.16), transparent 70%);
+  pointer-events: none;
+}
+.pos-card-active .pos-glow { background: radial-gradient(circle, rgba(165,255,0,.22), transparent 70%); }
+.pos-price {
+  background: linear-gradient(135deg, rgba(108,62,255,.09), rgba(0,217,255,.09));
+  border: 1px solid rgba(108,62,255,.18);
+}
+.dark-app .pos-price { background: linear-gradient(135deg, rgba(108,62,255,.2), rgba(0,217,255,.14)); border-color: rgba(108,62,255,.35); }
